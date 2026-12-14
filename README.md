@@ -1,4 +1,4 @@
-# prd-figma-skills
+# prd-figma-mismatch-skill
 
 An agent skill that checks a Figma design against a PRD, lists every mismatch, and posts the approved ones as Figma comments tagging the designer.
 
@@ -22,7 +22,7 @@ An agent skill that checks a Figma design against a PRD, lists every mismatch, a
 ## Install
 
 ```bash
-npx skills@latest add yatharthaitools-tech/prd-figma-skills --skill=prd-figma-review
+npx skills@latest add yatharthaitools-tech/prd-figma-mismatch-skill --skill=prd-figma-review
 ```
 
 ## Example prompt
