@@ -15,9 +15,11 @@ An agent skill that checks a Figma design against a PRD, lists every mismatch, a
 
 ## Requirements
 
-- [Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)
-- A connector for wherever your PRD lives (Confluence, Notion, Google Docs, ...), or paste it
-- Optional: a browser-automation tool, signed in to Figma, for posting comments
+You must connect these before running the skill:
+
+- **Figma MCP server** (required): connect and sign in so the agent can read frames, text and comments.
+- **Confluence connector / MCP server** (required if your PRD lives in Confluence): connect it so the agent can read the PRD page. For Notion or Google Docs, connect that connector instead, or paste the PRD text.
+- **Browser-automation tool** (optional): signed in to Figma, needed to post comments. Without it, the skill outputs ready-to-paste comments.
 
 ## Install
 

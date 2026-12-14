@@ -7,6 +7,13 @@ description: Compare a PRD against a Figma design, list mismatches for PM approv
 
 Compare a PRD with a Figma design, list every mismatch, wait for the PM to approve the list, then post one Figma comment per approved mismatch on the matching frame, @mentioning the designer.
 
+## Prerequisites
+
+Connect these first; stop and tell the user if one is missing:
+
+- **Figma MCP server** (required).
+- **A connector for the PRD source**, e.g. the **Confluence** connector or MCP server for Confluence pages (required unless the PRD is a file or pasted text).
+
 ## 1. Inputs
 
 You need three things. Ask only for what's missing.
