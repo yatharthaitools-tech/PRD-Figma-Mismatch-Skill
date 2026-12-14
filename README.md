@@ -1,10 +1,20 @@
 # prd-figma-mismatch-skill
 
-An agent skill that checks a Figma design against a PRD, lists every mismatch, and posts the approved ones as Figma comments tagging the designer.
+An agent skill that checks a Figma design against a PRD and runs a design sanity check, lists every issue, and posts the approved ones as Figma comments tagging the designer.
 
 ## What it does
 
 `prd-figma-review` turns a PRD into a requirement checklist, reads the exact text and states of each Figma frame, and reports where they differ (Missing, Different, Extra, Unclear). Nothing is posted until you approve the list.
+
+It also runs a **sanity check** on the design itself, with or without a PRD:
+
+- Spelling, grammar and copy consistency
+- Spacing, alignment, overflow and truncation
+- Typography and text-style consistency
+- Colour contrast (WCAG AA)
+- Components: detached instances, one-off copies, icon consistency
+- Touch-target sizes, missing states
+- Leftovers: placeholder text, dummy data, hidden layers, default layer names, stale duplicate frames
 
 ## Flow
 
@@ -30,6 +40,10 @@ npx skills@latest add yatharthaitools-tech/prd-figma-mismatch-skill --skill=prd-
 ## Example prompt
 
 > Review `<figma link>` against `<PRD link>`, tag `<designer>`
+
+Sanity check only:
+
+> Sanity-check `<figma link>` for spelling, spacing and consistency, tag `<designer>`
 
 ## Limitations
 
