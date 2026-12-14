@@ -1,1 +1,39 @@
-# PRD-Figma-Mismatch-Skill
+# prd-figma-skills
+
+An agent skill that checks a Figma design against a PRD, lists every mismatch, and posts the approved ones as Figma comments tagging the designer.
+
+## What it does
+
+`prd-figma-review` turns a PRD into a requirement checklist, reads the exact text and states of each Figma frame, and reports where they differ (Missing, Different, Extra, Unclear). Nothing is posted until you approve the list.
+
+## Flow
+
+1. **Collect** the PRD, the Figma URL and the designer's name.
+2. **Compare** the PRD checklist against the frames via the Figma MCP server.
+3. **Approve**: review the mismatch table in chat; edit or drop items.
+4. **Post**: one comment per approved mismatch on the matching frame, @mentioning the designer.
+
+## Requirements
+
+- [Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559)
+- A connector for wherever your PRD lives (Confluence, Notion, Google Docs, ...), or paste it
+- Optional: a browser-automation tool, signed in to Figma, for posting comments
+
+## Install
+
+```bash
+npx skills@latest add yatharthaitools-tech/prd-figma-skills --skill=prd-figma-review
+```
+
+## Example prompt
+
+> Review `<figma link>` against `<PRD link>`, tag `<designer>`
+
+## Limitations
+
+- The Figma MCP server can't create comments on frames, so posting needs a browser-automation tool. Without one, the skill outputs ready-to-paste comments.
+- The optional Figma REST API fallback may not send a real @mention notification.
+
+## License
+
+MIT
